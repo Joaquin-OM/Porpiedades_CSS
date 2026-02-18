@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demostración Completa de Estilos CSS</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- MENÚ HAMBURGUESA (CSS PURO - Checkbox Hack) -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">&#9776;</label>
+    <div class="overlay"></div>
+
+    <nav class="sidebar-menu">
+        <label for="menu-toggle" class="close-menu-btn">✕</label>
+        <h2 class="menu-titulo">Índice de Temas</h2>
+        <ul>
+            <li><a href="#inicio" class="link-inicio">🏠 Inicio</a></li>
+
+            <li class="menu-cat">🎨 Estilos Base</li>
+            <li><a href="#fondos">1. Fondos</a></li>
+            <li><a href="#textos">2. Textos</a></li>
+            <li><a href="#fuentes">3. Fuentes</a></li>
+            <li><a href="#enlaces">4. Enlaces</a></li>
+
+            <li class="menu-cat">📦 Estructura</li>
+            <li><a href="#caja">5. Modelo de Caja</a></li>
+            <li><a href="#posicionamiento">6. Posicionamiento</a></li>
+            <li><a href="#listas-tablas">7. Listas y Tablas</a></li>
+            <li><a href="#flotantes">8. Flotantes</a></li>
+            <li><a href="#pseudo">9. Pseudoelementos</a></li>
+
+            <li class="menu-cat">📐 Layout y Efectos</li>
+            <li><a href="#efectos">10. Efectos Visuales</a></li>
+            <li><a href="#flexbox">11. Flexbox</a></li>
+            <li><a href="#grid">12. CSS Grid</a></li>
+            <li><a href="#selectores">13. Selectores Pro</a></li>
+            <li><a href="#animaciones">14. Animaciones</a></li>
+
+            <li class="menu-cat">🚀 Técnicas Avanzadas</li>
+            <li><a href="#variables">15. Variables</a></li>
+            <li><a href="#filtros">16. Filtros</a></li>
+            <li><a href="#contenido">17. Contenido</a></li>
+            <li><a href="#recortes">18. Recortes</a></li>
+            <li><a href="#scroll-snap">19. Scroll Snap</a></li>
+            <li><a href="#modo-oscuro">20. Modo Oscuro</a></li>
+            <li><a href="#responsive">21. Responsive</a></li>
+            <li><a href="#responsive">21. Responsive</a></li>
+            <li><a href="#mates">22. Matemáticas</a></li>
+            <li><a href="#print">23. Impresión</a></li>
+            <li><a href="#especificidad">24. Especificidad</a></li>
+            <li><a href="#forms">25. Formularios</a></li>
+        </ul>
+    </nav>
+
+    <div class="header-interno" id="inicio">
+        Demostración Completa de Propiedades CSS
+    </div>
+
+    <main class="contenedor-principal">
+        <section class="seccion" id="fondos">
+            <h1 class="titulo-serif">1. Propiedades de Fondo</h1>
+            <div class="demo-fondo-repeat-x">
+                <p>Background-repeat: repeat-x (solo horizontal)</p>
+            </div>
+            <div class="demo-fondo-repeat-y">
+                <p>Background-repeat: repeat-y (solo vertical)</p>
+            </div>
+            <div class="demo-fondo-no-repeat">
+                <p>Background-repeat: no-repeat con background-position: right bottom</p>
+            </div>
+            <div class="demo-background-abreviada">
+                <p>Propiedad Abreviada: background</p>
+                <p>Combina color, imagen, repetición y posición en una línea</p>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.demo-fondo-repeat-x {
+    background-image: url('...');
+    background-repeat: repeat-x;
+}
+
+.demo-background-abreviada {
+    /* Color | Imagen | Repetición | Posición | Attachment */
+    background: #667eea url('...') no-repeat center center fixed;
+}</pre>
+            </details>
+        </section>
+
+        <section class="seccion" id="textos">
+            <h1 class="titulo-serif">2. Propiedades de Texto</h1>
+            <h3>Colores</h3>
+            <p class="texto-hex">Este texto usa color HEX: #E74C3C</p>
+            <p class="texto-rgb">Este texto usa color RGB: rgb(52, 152, 219)</p>
+            <p class="texto-nombre">Este texto usa nombre de color: OliveDrab</p>
+
+            <h3>Decoración</h3>
+            <p class="decoracion-underline">Este texto tiene text-decoration: underline</p>
+            <p class="decoracion-line-through">Este texto tiene text-decoration: line-through</p>
+            <p class="decoracion-overline">Este texto tiene text-decoration: overline</p>
+
+            <h3>Sangría (Indent)</h3>
+            <p class="parrafo-indentado">
+                Este párrafo tiene una sangría de 40px con text-indent. La primera línea del texto aparecerá desplazada
+                hacia la derecha.
+            </p>
+        </section>
+
+        <section class="seccion" id="fuentes">
+            <h1 class="titulo-serif">3. Fuentes (Fonts)</h1>
+            <h3>Estilos</h3>
+            <p class="fuente-italic">Este texto usa font-style: italic (inclinado)</p>
+            <p class="fuente-oblique">Este texto usa font-style: oblique (oblicuo)</p>
+            <p class="fuente-normal" style="color: #d74545; font-weight: bold; text-decoration: underline;">Este texto
+                tiene ESTILO EN LÍNEA</p>
+
+            <h3>Tamaños</h3>
+            <p class="tamano-px">Este texto usa font-size: 18px (píxeles absolutos)</p>
+            <p class="tamano-em">Este texto usa font-size: 1.5em (relativo al padre)</p>
+            <p class="tamano-porcentaje">Este texto usa font-size: 120% (porcentaje del padre)</p>
+
+            <h3>Familias</h3>
+            <p class="fuente-serif">Serif - Georgia con respaldo Times New Roman, serif</p>
+            <p class="fuente-sans-serif">Sans-Serif - Arial con respaldo Helvetica, sans-serif</p>
+            <p class="fuente-monoespaciada">Monoespaciada - Courier New, monospace</p>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.fuente-italic { font-style: italic; }
+
+.tamano-px { font-size: 18px; }
+.tamano-em { font-size: 1.5em; } /* 1.5 veces el padre */
+
+.fuente-serif {
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+.fuente-sans-serif {
+    font-family: 'Arial', sans-serif;
+}</pre>
+            </details>
+        </section>
+
+        <section class="seccion" id="enlaces">
+            <h1 class="titulo-serif">4. Estados de Enlaces</h1>
+            <p class="parrafo-enlaces">
+                Prueba estos enlaces para ver todos los estados:
+                <br><br>
+                <a href="#enlace1" class="link-estilo-1">Enlace 1: Link → Visited → Hover → Active</a>
+                <br><br>
+                <a href="#enlace2" class="link-estilo-2">Enlace 2: Otro ejemplo de los 4 estados</a>
+                <br><br>
+                <a href="#enlace3" class="link-estilo-3">Enlace 3: Tercer ejemplo con decoraciones</a>
+            </p>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Pseudo-clases de enlace (¡Importante el orden!) */
+a:link { color: #3498db; text-decoration: none; }
+a:visited { color: #8e44ad; }
+a:hover { 
+    color: #e74c3c; 
+    text-decoration: underline; 
+}
+a:active { color: #27ae60; }</pre>
+            </details>
+        </section>
+
+        <!-- Model de Caja -->
+        <section class="seccion" id="caja">
+            <h1 class="titulo-serif">5. Modelo de Caja y Visualización</h1>
+            <h3>Bordes y Outline</h3>
+            <div class="demo-box demo-border-dotted">Border: dotted</div>
+            <div class="demo-box demo-border-dashed">Border: dashed</div>
+            <div class="demo-box demo-border-double">Border: double</div>
+            <div class="demo-box demo-outline">Outline (no ocupa espacio) vs Border</div>
+
+            <h3>Display</h3>
+            <span class="demo-display-block">Soy un span con display: block (ocupa todo el ancho)</span>
+            <div class="demo-display-inline">Soy un div con display: inline (solo ocupa su contenido)</div>
+            <div class="demo-display-inline-block">Soy display: inline-block (en línea pero con medidas)</div>
+
+            <h3>Dimensiones Máximas/Mínimas</h3>
+            <div class="demo-max-width">
+                Tengo max-width: 50%. Si la pantalla es grande, no paso del 50%. Si es pequeña, me adapto.
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.demo-border-dotted { border: 2px dotted #3498db; }
+.demo-outline { 
+    border: 2px solid #ccc;
+    outline: 2px solid red; /* No ocupa espacio */
+}
+
+.demo-display-block { display: block; }
+.demo-display-inline { display: inline; }
+.demo-display-inline-block { display: inline-block; }
+
+.demo-max-width {
+    max-width: 50%; /* Flexible */
+    width: 100%;
+}</pre>
+            </details>
+        </section>
+
+        <!-- Posicionamiento -->
+        <section class="seccion" id="posicionamiento">
+            <h1 class="titulo-serif">6. Posicionamiento</h1>
+            <div class="contenedor-relativo">
+                <p>Contenedor (position: relative)</p>
+                <div class="elemento-absoluto">
+                    Soy position: absolute (top: 0, right: 0)
+                </div>
+            </div>
+
+            <h3>Z-Index (Superposición)</h3>
+            <div class="contenedor-zindex">
+                <div class="caja-z1">z-index: 1</div>
+                <div class="caja-z2">z-index: 2 (encima)</div>
+            </div>
+
+            <div class="elemento-sticky">
+                Soy position: sticky (me pego al hacer scroll dentro de mi contenedor)
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.contenedor-relativo { position: relative; }
+
+.elemento-absoluto {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.elemento-sticky {
+    position: sticky;
+    top: 20px; /* Se pega a 20px del techo */
+}
+
+.caja-z2 {
+    position: relative;
+    z-index: 2; /* Mayor número, más arriba */
+}</pre>
+            </details>
+        </section>
+
+        <!-- Listas y Tablas -->
+        <section class="seccion" id="listas-tablas">
+            <h1 class="titulo-serif">7. Listas y Tablas</h1>
+
+            <ul class="lista-sin-estilo">
+                <li>Lista con list-style: none</li>
+                <li>Elemento 2</li>
+            </ul>
+
+            <ul class="lista-cuadrada">
+                <li>Lista con list-style: square</li>
+                <li>Elemento 2</li>
+            </ul>
+
+            <table class="tabla-ejemplo">
+                <caption>Tabla con border-collapse</caption>
+                <tr>
+                    <th>Encabezado 1</th>
+                    <th>Encabezado 2</th>
+                </tr>
+                <tr>
+                    <td>Celda 1</td>
+                    <td>Celda 2</td>
+                </tr>
+            </table>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.lista-sin-estilo { list-style: none; }
+.lista-cuadrada { list-style: square; }
+
+.tabla-ejemplo {
+    width: 100%;
+    border-collapse: collapse; /* Bordes unidos */
+}
+
+.tabla-ejemplo th, .tabla-ejemplo td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}</pre>
+            </details>
+        </section>
+
+        <!-- Flotantes -->
+        <section class="seccion" id="flotantes">
+            <h1 class="titulo-serif">8. Flotantes (Float & Clear)</h1>
+            <div class="contenedor-float">
+                <div class="caja-flotante">Soy float: left</div>
+                <p class="texto-float">
+                    Este texto rodea a la caja flotante. El comportamiento normal de los elementos flotantes permite que
+                    el texto fluya alrededor de ellos.
+                </p>
+                <div class="limpiar-float">Yo tengo clear: both (rompo el flujo)</div>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.caja-flotante {
+    float: left; /* Flota a la izquierda */
+    margin-right: 20px;
+}
+
+.limpiar-float {
+    clear: both; /* Impide elementos flotantes a los lados */
+}
+
+/* Clearfix moderno */
+.contenedor-float::after {
+    content: "";
+    display: table;
+    clear: both;
+}</pre>
+            </details>
+        </section>
+
+        <!-- Pseudoelementos y Pseudoclases -->
+        <section class="seccion" id="pseudo">
+            <h1 class="titulo-serif">9. Pseudoelementos</h1>
+            <div class="lista-zebra">
+                <p>Elemento 1 (odd)</p>
+                <p>Elemento 2 (even - :nth-child(even))</p>
+                <p>Elemento 3 (odd)</p>
+                <p>Elemento 4 (even - :nth-child(even))</p>
+            </div>
+
+            <p class="demo-before">Este texto tiene un icono añadido con ::before</p>
+            <p class="demo-after">Este texto tiene contenido añadido con ::after</p>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Pseudo-clase nth-child */
+.lista-zebra p:nth-child(even) { background: #f2f2f2; }
+.lista-zebra p:nth-child(odd) { background: #e0e0e0; }
+
+/* Pseudo-elementos */
+.demo-before::before {
+    content: "★ ";
+    color: gold;
+}
+
+.demo-after::after {
+    content: " (Fin)";
+    font-size: 0.8em;
+}</pre>
+            </details>
+        </section>
+
+        <!-- Efectos Visuales -->
+        <section class="seccion" id="efectos">
+            <h1 class="titulo-serif">10. Efectos Visuales</h1>
+            <div class="demo-sombra-caja">Box-shadow (Sombra)</div>
+            <p class="demo-sombra-texto">Text-shadow (Sombra de texto)</p>
+
+            <h3>Cursores</h3>
+            <button class="cursor-pointer">cursor: pointer</button>
+            <button class="cursor-help">cursor: help</button>
+            <button class="cursor-wait">cursor: wait</button>
+            <button class="cursor-not-allowed">cursor: not-allowed</button>
+
+            <h3>Opacidad</h3>
+            <div class="demo-opacity">Opacity: 0.5 (afecta a todo)</div>
+            <div class="demo-rgba">Background RGBA (solo fondo transparente)</div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.demo-sombra-caja {
+    /* x-offset | y-offset | blur | spread | color */
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+}
+
+.demo-sombra-texto {
+    text-shadow: 2px 2px 4px #000;
+}
+
+.cursor-pointer { cursor: pointer; }
+
+.demo-opacity { opacity: 0.5; }
+.demo-rgba { background: rgba(0, 0, 0, 0.5); }</pre>
+            </details>
+        </section>
+
+        <!-- Flexbox Completo -->
+        <section class="seccion" id="flexbox">
+            <h1 class="titulo-serif">11. Flexbox: La Guía Completa</h1>
+
+            <h3>1. Contenedor Flex (Row y Space-Between)</h3>
+            <div class="flex-container flex-row">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+            <p class="nota">flex-direction: row; justify-content: space-between;</p>
+
+            <h3>2. Column y Align-Items (Center)</h3>
+            <div class="flex-container flex-column">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+            <p class="nota">flex-direction: column; align-items: center;</p>
+
+            <h3>3. Flex-Wrap (Envolver elementos)</h3>
+            <div class="flex-container flex-wrap">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+                <div class="flex-item">4</div>
+                <div class="flex-item">5</div>
+                <div class="flex-item">6</div>
+            </div>
+            <p class="nota">flex-wrap: wrap; (Los elementos bajan si no caben)</p>
+
+            <h3>4. Flex Grow, Shrink y Basis (En hijos)</h3>
+            <div class="flex-container">
+                <div class="flex-item flex-grow-1">Grow: 1</div>
+                <div class="flex-item">Normal</div>
+                <div class="flex-item">Normal</div>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.flex-container {
+    display: flex;
+    /* Por defecto: row y nowrap */
+}
+
+.flex-row {
+    flex-direction: row;
+    justify-content: space-between; /* Espacio entre items */
+}
+
+.flex-column {
+    flex-direction: column;
+    align-items: center; /* Centrado eje cruzado */
+}
+
+.flex-wrap {
+    flex-wrap: wrap; /* Permite saltar línea */
+}
+
+.flex-grow-1 {
+    flex-grow: 1; /* Ocupa el espacio sobrante */
+}</pre>
+            </details>
+        </section>
+
+        <!-- CSS Grid -->
+        <section class="seccion" id="grid">
+            <h1 class="titulo-serif">12. CSS Grid Layout</h1>
+
+            <h3>1. Grid Básico (Columnas Automáticas)</h3>
+            <div class="grid-container grid-basico">
+                <div class="grid-item">1</div>
+                <div class="grid-item">2</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item">4</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+            </div>
+            <p class="nota">grid-template-columns: repeat(3, 1fr); gap: 10px;</p>
+
+            <h3>2. Grid con Áreas (Layout de página)</h3>
+            <div class="grid-container grid-areas">
+                <div class="grid-header">Header</div>
+                <div class="grid-sidebar">Sidebar</div>
+                <div class="grid-content">Main Content</div>
+                <div class="grid-footer">Footer</div>
+            </div>
+            <p class="nota">grid-template-areas: "header header" "sidebar content" "footer footer";</p>
+
+            <h3>3. Grid Alineación y Spanning</h3>
+            <div class="grid-container grid-span">
+                <div class="grid-item item-span-2">span 2 col</div>
+                <div class="grid-item">3</div>
+                <div class="grid-item item-span-row">span 2 row</div>
+                <div class="grid-item">5</div>
+                <div class="grid-item">6</div>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.grid-container {
+    display: grid;
+    gap: 10px;
+}
+
+/* 1. Columnas automáticas */
+.grid-basico {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+/* 2. Áreas */
+.grid-areas {
+    grid-template-areas: 
+        "header header" 
+        "sidebar content" 
+        "footer footer";
+}
+.grid-header { grid-area: header; }
+
+/* 3. Spanning */
+.item-span-2 { grid-column: span 2; }
+.item-span-row { grid-row: span 2; }</pre>
+            </details>
+        </section>
+
+        <!-- Selectores Avanzados -->
+        <section class="seccion" id="selectores">
+            <h1 class="titulo-serif">13. Selectores Avanzados</h1>
+
+            <div class="contenedor-padre">
+                <p>Soy hijo directo de .contenedor-padre ( > )</p>
+                <div>
+                    <p>Soy nieto (estoy dentro de un div, el > no me afecta)</p>
+                </div>
+            </div>
+
+            <div class="demo-hermanos">
+                <h3>Soy un H3 de referencia</h3>
+                <p>Soy el párrafo adyacente a H3 ( + )</p>
+                <p>Soy un párrafo hermano general ( ~ )</p>
+                <p>Soy otro hermano general ( ~ )</p>
+            </div>
+
+            <div class="demo-atributos">
+                <h3>Selectores de Atributo</h3>
+                <input type="text" value="Input type='text'">
+                <br><br>
+                <input type="password" value="password">
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Hijo directo (>) */
+.contenedor-padre > p { color: blue; }
+
+/* Hermano adyacente (+) */
+h3 + p { color: red; } /* Solo el primer p después de h3 */
+
+/* Hermano general (~) */
+h3 ~ p { font-style: italic; } /* Todos los p después de h3 */
+
+/* Atributos */
+input[type="text"] { border: 2px solid cyan; }
+input[type="password"] { border: 2px solid red; }</pre>
+            </details>
+        </section>
+
+        <!-- Transformaciones y Animaciones -->
+        <section class="seccion" id="animaciones">
+            <h1 class="titulo-serif">14. Transformaciones y Animaciones</h1>
+            <h3>Transformaciones (Haz Hover)</h3>
+            <div class="demo-flex-visuales">
+                <div class="caja-transformada trans-rotate">Rotate 45deg</div>
+                <div class="caja-transformada trans-scale">Scale 1.2</div>
+                <div class="caja-transformada trans-skew">Skew X 20deg</div>
+                <div class="caja-transformada trans-translate">Translate Y -10px</div>
+            </div>
+
+            <h3>Animaciones (@keyframes)</h3>
+            <div class="caja-animada">
+                ¡Estoy animada infinitamente!
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Transformaciones */
+.trans-rotate:hover { transform: rotate(45deg); }
+.trans-scale:hover { transform: scale(1.2); }
+
+/* Animación Keyframes */
+@keyframes rebotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.caja-animada {
+    animation: rebotar 2s infinite ease-in-out;
+}</pre>
+            </details>
+        </section>
+
+        <!-- Variables CSS y Unidades -->
+        <section class="seccion demo-variables" id="variables">
+            <h1 class="titulo-serif">15. Variables y Unidades Modernas</h1>
+            <h3>Variables CSS</h3>
+            <p>Define valores en el :root (o contenedor) y reutilízalos.</p>
+
+            <div class="var-box-1">
+                Fondo usando var(--color-principal-var)
+            </div>
+
+            <h3>Unidades Modernas (Viewport y REM)</h3>
+            <div class="unidad-rem">
+                <strong>REM:</strong> Mi font-size es 1.5rem.
+            </div>
+
+            <div class="unidad-vw">
+                <strong>VW:</strong> Tengo width: 50vw.
+            </div>
+
+            <div class="unidad-vh">
+                <strong>VH:</strong> Tengo height: 10vh.
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+:root {
+    --color-principal-var: #6c5ce7;
+}
+
+.var-box-1 {
+    background: var(--color-principal-var);
+}
+
+.unidad-rem { font-size: 1.5rem; } /* Base root (16px) * 1.5 */
+.unidad-vw { width: 50vw; } /* 50% del ancho ventana */</pre>
+            </details>
+        </section>
+
+        <!-- Filtros y Backdrop-Filter -->
+        <section class="seccion" id="filtros">
+            <h1 class="titulo-serif">16. Filtros Gráficos (Filter)</h1>
+
+            <div class="demo-flex-visuales">
+                <div class="caja-filtro filtro-blur">Blur (Desenfoque)</div>
+                <div class="caja-filtro filtro-grayscale">Grayscale (B/N)</div>
+                <div class="caja-filtro filtro-contrast">Contrast (Contraste)</div>
+                <div class="caja-filtro filtro-hue">Hue-rotate (Cambio color)</div>
+            </div>
+
+            <h3>Efecto Glassmorphism (Backdrop-filter)</h3>
+            <div class="contenedor-glass">
+                <div class="tarjeta-glass">
+                    <p>Fondo borroso detrás de mí</p>
+                    <small>backdrop-filter: blur(10px)</small>
+                </div>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.filtro-blur:hover { filter: blur(4px); }
+.filtro-grayscale:hover { filter: grayscale(100%); }
+
+.tarjeta-glass {
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(10px); /* Desenfoque trasero */
+    border: 1px solid rgba(255,255,255,0.3);
+}</pre>
+            </details>
+        </section>
+
+        <!-- Control de Contenido (Object-fit) -->
+        <section class="seccion" id="contenido">
+            <h1 class="titulo-serif">17. Control de Contenido</h1>
+
+            <h3>Object-fit: Cover (Como background-size pero en img)</h3>
+            <div class="contenedor-imagen">
+                <img src="https://via.placeholder.com/150x300" alt="Imagen vertical forzada" class="img-cover">
+            </div>
+            <p>La imagen se recorta para llenar el cuadro sin deformarse.</p>
+
+            <h3>Aspect-ratio (Relación de aspecto moderna)</h3>
+            <div class="caja-aspecto">
+                Soy un cuadrado perfecto (1/1) responsivo
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.img-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Evita deformación (recorta) */
+}
+
+.caja-aspecto {
+    width: 50%;
+    aspect-ratio: 1 / 1; /* Cuadrado siempre */
+}</pre>
+            </details>
+        </section>
+
+        <!-- Recortes (Clip-path) -->
+        <section class="seccion" id="recortes">
+            <h1 class="titulo-serif">18. Recortes (Clip-path)</h1>
+            <p>Recortar elementos con formas vectoriales.</p>
+
+            <div class="demo-flex-visuales">
+                <div class="caja-clip clip-circulo">Círculo</div>
+                <div class="caja-clip clip-triangulo">Triángulo</div>
+                <div class="caja-clip clip-poligono">Polígono Custom</div>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.clip-circulo { clip-path: circle(50%); }
+.clip-triangulo { clip-path: polygon(50% 0%, 0% 100%, 100% 100%); }
+.clip-poligono { 
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%...); 
+}</pre>
+            </details>
+        </section>
+
+        <!-- Scroll Snap -->
+        <section class="seccion" id="scroll-snap">
+            <h1 class="titulo-serif">19. Scroll Snap (Carrusel CSS Puro)</h1>
+            <div class="scroll-container">
+                <div class="scroll-area">1</div>
+                <div class="scroll-area">2</div>
+                <div class="scroll-area">3</div>
+                <div class="scroll-area">4</div>
+            </div>
+            <p>Desliza horizontalmente. Se "pega" a cada número.</p>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.scroll-container {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* Eje X Obligatorio */
+}
+
+.scroll-area {
+    flex: 0 0 100%;
+    scroll-snap-align: center; /* Se alinea al centro */
+}</pre>
+            </details>
+        </section>
+
+        <!-- Modo Oscuro Automático -->
+        <section class="seccion" id="modo-oscuro">
+            <h1 class="titulo-serif">20. Modo Oscuro (Media Query)</h1>
+            <div class="caja-modo-oscuro">
+                <p>Esta caja cambiará de color si tu sistema operativo está en modo oscuro.</p>
+                <p>Prueba a cambiar el tema de Windows/Mac/Móvil.</p>
+            </div>
+            <pre
+                style="background: #333; color: #fff; padding: 10px; border-radius: 5px; margin-top: 10px;">@media (prefers-color-scheme: dark) { ... }</pre>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.caja-modo-oscuro { background: #eee; }
+
+@media (prefers-color-scheme: dark) {
+    /* Se activa si el SO es oscuro */
+    .caja-modo-oscuro {
+        background: #222;
+        color: white;
+    }
+}</pre>
+            </details>
+        </section>
+
+        <!-- Responsive Design -->
+        <section class="seccion" id="responsive">
+            <h1 class="titulo-serif">21. Responsive Design (Media Queries)</h1>
+            <p>Las Media Queries permiten adaptar el diseño a diferentes tamaños de pantalla.</p>
+
+            <div class="caja-responsive">
+                <p class="texto-res-desktop">🖥️ Estás en DESKTOP (> 1024px)</p>
+                <p class="texto-res-tablet">📱 Estás en TABLET (768px - 1024px)</p>
+                <p class="texto-res-mobile">📲 Estás en MÓVIL (< 768px)</p>
+            </div>
+
+            <pre
+                style="background: #333; color: #fff; padding: 15px; border-radius: 8px; margin-top: 15px; overflow-x: auto;">
+/* Ejemplo de Breakpoints estándar */
+@media (max-width: 768px) {
+  /* Estilos para móviles */
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Estilos para tablets */
+}</pre>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Desktop First (Estilo base) */
+.caja-responsive { background: #2ecc71; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .caja-responsive { background: #f39c12; }
+}
+
+/* Móvil */
+@media (max-width: 768px) {
+    .caja-responsive { background: #e74c3c; }
+}</pre>
+            </details>
+        </section>
+
+        <!-- Matemáticas CSS -->
+        <section class="seccion" id="mates">
+            <h1 class="titulo-serif">22. Matemáticas CSS (Funciones)</h1>
+
+            <h3>Calc() - Operaciones matemáticas</h3>
+            <div class="contenedor-calc">
+                <div class="caja-calc">
+                    Ancho: calc(100% - 80px)
+                </div>
+            </div>
+            <p>El ancho es el 100% del padre MENOS 80px (40px de cada lado).</p>
+
+            <h3>Clamp(), Min() y Max() - Responsive sin Media Queries</h3>
+            <p class="texto-fluido">
+                Este texto usa <code>font-size: clamp(16px, 4vw, 32px)</code>.
+                <br>
+                Nunca será menor de 16px, ni mayor de 32px, pero idealmente será el 4% del ancho de pantalla. ¡Pruébalo
+                redimensionando!
+            </p>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+.caja-calc {
+    /* 100% ancho menos 80px */
+    width: calc(100% - 80px);
+}
+
+.texto-fluido {
+    /* Min: 16px, Ideal: 4vw, Max: 32px */
+    font-size: clamp(16px, 4vw, 32px);
+}</pre>
+            </details>
+        </section>
+
+        <!-- Estilos de Impresión -->
+        <section class="seccion" id="print">
+            <h1 class="titulo-serif">23. Estilos de Impresión</h1>
+            <p>
+                Controla cómo se ve la página al imprimir (Ctrl + P / Cmd + P).
+            </p>
+            <div class="aviso-print">
+                <p>🖨️ <strong>¡Haz la prueba!</strong> Dale a imprimir esta página.</p>
+                <ul>
+                    <li>El fondo oscuro desaparecerá (ahorra tinta).</li>
+                    <li>El menú lateral se ocultará.</li>
+                    <li>Los colores se ajustarán para papel.</li>
+                    <li>Los enlaces mostrarán su URL al lado.</li>
+                </ul>
+            </div>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+@media print {
+    .sidebar-menu, .boton-fixed { display: none; }
+    
+    body { background: white; color: black; }
+    
+    /* Mostrar URL junto al enlace */
+    a[href]::after {
+        content: " (" attr(href) ")";
+    }
+}</pre>
+            </details>
+        </section>
+
+        <!-- Especificidad y Cascada -->
+        <section class="seccion" id="especificidad">
+            <h1 class="titulo-serif">24. La Especificidad (Cascada)</h1>
+            <p>¿Quién gana si hay conflicto? El más específico.</p>
+
+            <div class="reglas-juego">
+                <p style="color: grey;">1. Etiqueta (p) = 1 punto</p>
+                <p style="color: blue;">2. Clase (.clase) = 10 puntos</p>
+                <p style="color: green;">3. ID (#id) = 100 puntos</p>
+                <p style="color: red; font-weight: bold;">4. Estilo en línea = 1000 puntos</p>
+                <p style="color: black; font-weight: 900;">5. !important = Regla Suprema 👑</p>
+            </div>
+
+            <div class="conflicto-css" id="ganador-id" style="color: purple;">
+                Soy un div. Tengo clase .conflicto-css (blue), ID #ganador-id (red) y style inline (purple).
+                <br>
+                <strong>¿Quién gana?</strong> El estilo en línea (purple).
+            </div>
+
+            <p class="nota-importante">¡Evita usar !important si puedes! Rompe la cascada natural.</p>
+        </section>
+
+        <!-- Formularios Avanzados -->
+        <section class="seccion" id="forms">
+            <h1 class="titulo-serif">25. Formularios Avanzados (Validación)</h1>
+            <p>Validación en tiempo real sin JavaScript.</p>
+
+            <form class="form-demo" onsubmit="return false;">
+                <div class="campo">
+                    <label>Email (requerido):</label>
+                    <input type="email" placeholder="usuario@email.com" required>
+                    <span class="mensaje-error">Email inválido</span>
+                    <span class="mensaje-exito">Email Correcto ✓</span>
+                </div>
+
+                <div class="campo">
+                    <label>Opcional:</label>
+                    <input type="text" placeholder="Escribe algo...">
+                </div>
+
+                <div class="campo">
+                    <label>Checkbox Custom:</label>
+                    <label class="switch">
+                        <input type="checkbox">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </form>
+
+            <details class="ver-codigo">
+                <summary>👁️ Ver Código CSS</summary>
+                <pre>
+/* Validación :valid / :invalid */
+input:invalid { border-color: red; }
+input:valid { border-color: green; }
+
+/* Mensajes condicionales */
+.mensaje-error { display: none; }
+input:invalid + .mensaje-error { display: block; color: red; }
+
+/* Checkbox Switch */
+.slider {
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+}
+input:checked + .slider { background-color: #2196F3; }</pre>
+            </details>
+        </section>
+
+        <!-- Elemento Fixed (fuera de flujo normal) -->
+        <a href="#inicio" class="boton-fixed">Top</a>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Apuntes Completos de CSS para Examen</p>
+        <p><small>Usa el menú superior izquierdo para navegar por los temas</small></p>
+    </footer>
+</body>
+
+</html>
